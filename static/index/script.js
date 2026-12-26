@@ -6,7 +6,7 @@ let toggle = true;
 let pause = false;
 let counter = 0;
 
-let meetingDate = { date: null, daysUntil: null };
+let meetingDate = { date: null, daysUntil: null, active: false };
 
 function writer() {
     if (pause) {
@@ -285,6 +285,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     fetch(url)
         .then(res => res.json())
         .then(cells => {
+            const isActivePeriod = JSON.parse(cells.values[1][1].toLowerCase());
             const today = new Date(new Date().toDateString());
             const firstMeeting = new Date(cells.values[1][0]);
             const nextMeetingDate = getNextMeeting(firstMeeting, today);
@@ -292,6 +293,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             meetingDate.date = nextMeetingDate.toLocaleDateString();
             meetingDate.daysUntil = daysUntilMeeting;
+            meetingDate.active = isActivePeriod;
         });
 
     const img = document.querySelector("img");
@@ -313,7 +315,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     const textBox = document.querySelector(".text-box");
-    textBox.innerHTML += `The next meeting is in ${meetingDate.daysUntil} day(s) on ${meetingDate.date}.`;
+    textBox.innerHTML += meetingDate.active 
+        ? `The next meeting is in ${meetingDate.daysUntil} day(s) on ${meetingDate.date}.`
+        : `The CSHS team has marked this period of time as inactive. Come back later today or tomorrow for updates.`;
     textBox.style.display = "block";
     writeText(textBox, textBox.innerHTML, 100);
 });
