@@ -55,7 +55,7 @@ async function writeText(element, text, delay) {
 
 function getNextMeeting(refDate, today) {
     const msPerDay = 24 * 60 * 60 * 1000;
-    const daysInBetween = 14;
+    const daysInBetween = 7;
     const daysSinceRef = Math.floor((today - refDate) / msPerDay);
     const daysUntilNext = daysInBetween - (daysSinceRef % daysInBetween);
     const nextMeeting = new Date(today.getTime() + (daysUntilNext * msPerDay));
@@ -313,7 +313,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     const textBox = document.querySelector(".text-box");
-    textBox.innerHTML += "The next meeting is on " + meetingDate.date + ", which is in " + meetingDate.daysUntil + " day(s).";
+    textBox.innerHTML += `The next meeting is in ${meetingDate.daysUntil} day(s) on ${meetingDate.date}.`;
     textBox.style.display = "block";
     writeText(textBox, textBox.innerHTML, 100);
 });
